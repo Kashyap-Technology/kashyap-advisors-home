@@ -130,6 +130,7 @@ export default function CountryDetail() {
 
   return (
     <div className="min-h-screen   bg-gradient-to-b from-gray-50 to-white">
+      <main id="main-content">
       
       {/* Parallax Hero Section */}
       <div className="  relative h-screen overflow-hidden">
@@ -414,9 +415,9 @@ export default function CountryDetail() {
           </div>
         </div>
 
-        {/* CTA Section */}
-        
+      {/* CTA Section */}
       </div>
+      </main>
       
       {/* Footer */}
       <FooterSection />

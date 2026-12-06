@@ -427,6 +427,7 @@ export default function TestimonialSection() {
                   >
                     <blockquote
                       className="tiktok-embed"
+                      title="TikTok video player"
                       cite={active.tiktokUrl}
                       data-video-id={active.id}
                       style={{
@@ -560,7 +561,7 @@ export default function TestimonialSection() {
                       </div>
                       <p
                         className={`text-[11px] truncate ${
-                          isSelected ? "text-blue-100" : "text-slate-500"
+                          isSelected ? "text-white" : "text-slate-500"
                         }`}
                       >
                         {item.destination}

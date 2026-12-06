@@ -65,9 +65,9 @@ export default function FooterSection() {
 
 
   const socialLinks = [
-    { icon: Facebook, href: "https://www.facebook.com/KashyapAdvisors", color: "hover:bg-blue-600" },
+    { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/KashyapAdvisors", color: "hover:bg-blue-600" },
     // { icon: Twitter, href: "#", color: "hover:bg-blue-400" },
-    { icon: Instagram, href: "https://www.instagram.com/kashyapadvisors/", color: "hover:bg-pink-500" },
+    { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/kashyapadvisors/", color: "hover:bg-pink-500" },
     // { icon: Linkedin, href: "#", color: "hover:bg-blue-700" },
   ];
 
@@ -312,6 +312,7 @@ export default function FooterSection() {
                   <a
                     key={index}
                     href={social.href}
+                    aria-label={social.name}
                     className={`
                       w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center 
                       transition-all duration-300 transform hover:scale-110 ${social.color}

@@ -19,29 +19,31 @@ export default function HomePage() {
       {/* Header - Navigation */}
       <Header />
 
-      {/* Hero Section - Italy-first positioning with moving visa approval photos */}
-      <HeroSection />
+      <main id="main-content">
+        {/* Hero Section - Italy-first positioning with moving visa approval photos */}
+        <HeroSection />
 
-      {/* Track record - sits directly below the hero */}
-      <StatsSection />
+        {/* Track record - sits directly below the hero */}
+        <StatsSection />
 
-      {/* Services Section - What we offer */}
-      <ServicesSection />
+        {/* Services Section - What we offer */}
+        <ServicesSection />
 
-      {/* Countries Section - Italy, Malta, Georgia focus */}
-      <CountriesSection />
+        {/* Countries Section - Italy, Malta, Georgia focus */}
+        <CountriesSection />
 
-      {/* Features Section - Why choose us */}
-      <FeaturesSection />
+        {/* Features Section - Why choose us */}
+        <FeaturesSection />
 
-      {/* B2B Partnership Section - For corporate clients */}
-      <B2BPartnershipSection />
+        {/* B2B Partnership Section - For corporate clients */}
+        <B2BPartnershipSection />
 
-      {/* Testimonial Section - Student success stories */}
-      <TestimonialSection />
+        {/* Testimonial Section - Student success stories */}
+        <TestimonialSection />
 
-      {/* Contact Section - Get in touch */}
-      <ContactSection />
+        {/* Contact Section - Get in touch */}
+        <ContactSection />
+      </main>
 
       {/* Footer */}
       <FooterSection />

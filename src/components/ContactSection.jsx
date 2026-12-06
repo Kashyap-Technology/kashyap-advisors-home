@@ -420,10 +420,11 @@ export default function ContactSection() {
 
                     {/* Country Preference */}
                     <div>
-                      <label className="block text-sm font-semibold text-blue-900 mb-2">
+                      <label htmlFor="contact-country" className="block text-sm font-semibold text-blue-900 mb-2">
                         Preferred Country *
                       </label>
                       <select
+                        id="contact-country"
                         name="country"
                         value={formData.country}
                         onChange={handleInputChange}
@@ -442,10 +443,11 @@ export default function ContactSection() {
 
                   {/* Course Interest */}
                   <div>
-                    <label className="block text-sm font-semibold text-blue-900 mb-2">
+                    <label htmlFor="contact-course" className="block text-sm font-semibold text-blue-900 mb-2">
                       Course of Interest *
                     </label>
                     <select
+                      id="contact-course"
                       name="course"
                       value={formData.course}
                       onChange={handleInputChange}
