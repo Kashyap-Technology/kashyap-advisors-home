@@ -42,7 +42,7 @@ export default function ServicesSection() {
       icon: GraduationCap,
       title: "University Selection",
       description:
-        "Out Experts guides you to choose the perfect university that matches your eligibility and career goals.",
+        "We help you compare course options and review the eligibility rules published by each university.",
       color: "from-blue-500 to-blue-600",
       bgColor: "bg-blue-50",
       iconBg: "bg-blue-100",
@@ -62,7 +62,7 @@ export default function ServicesSection() {
       icon: Plane,
       title: "Visa Assistance",
       description:
-        "100% success rate in visa applications with complete documentation and interview prep.",
+        "We help organize documents and interview preparation against the current official checklist. The competent authority decides each visa application.",
       color: "from-purple-500 to-purple-600",
       bgColor: "bg-purple-50",
       iconBg: "bg-purple-100",

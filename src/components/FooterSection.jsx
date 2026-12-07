@@ -65,9 +65,9 @@ export default function FooterSection() {
 
 
   const socialLinks = [
-    { icon: Facebook, href: "https://www.facebook.com/KashyapAdvisors", color: "hover:bg-blue-600" },
+    { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/KashyapAdvisors", color: "hover:bg-blue-600" },
     // { icon: Twitter, href: "#", color: "hover:bg-blue-400" },
-    { icon: Instagram, href: "https://www.instagram.com/kashyapadvisors/", color: "hover:bg-pink-500" },
+    { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/kashyapadvisors/", color: "hover:bg-pink-500" },
     // { icon: Linkedin, href: "#", color: "hover:bg-blue-700" },
   ];
 
@@ -101,10 +101,15 @@ export default function FooterSection() {
               <div className="flex flex-col items-center mb-6">
                 <div className="flex-shrink-0">
               <img
-                src="/kasyap_advisors.png"
+                src="/images/brand/kashyap-advisors-128.webp"
+                srcSet="/images/brand/kashyap-advisors-128.webp 128w, /images/brand/kashyap-advisors-256.webp 256w"
+                sizes="120px"
                 alt="Kashyap Advisors Logo"
                 className="h-30 w-30 rounded-lg object-cover"
+                width={128}
+                height={126}
                 loading="lazy"
+                decoding="async"
               />
             </div>
                 <div>
@@ -116,10 +121,10 @@ export default function FooterSection() {
               </div>
 
               <p className="text-blue-100 mb-6 leading-relaxed">
-                With over 2+ years of experience, we've helped 200+ students
-                achieve their dreams of studying abroad. Our expert and qualified team
-                provides comprehensive support from university selection to visa
-                approval and beyond.
+                Kashyap Advisors supports Nepali students with study-destination
+                research, university applications, scholarship information, and
+                visa-document preparation. Admissions, scholarships, and visa
+                decisions are made by the responsible institutions and authorities.
               </p>
 
               {/* Contact Info */}
@@ -253,24 +258,20 @@ export default function FooterSection() {
             {/* Awards/Certifications */}
             <div className="text-center lg:text-right">
               <h4 className="text-lg font-bold mb-6">
-                Certifications & Awards
+                Applicant Support
               </h4>
               <div className="flex flex-wrap justify-center lg:justify-end gap-4">
                 <div className="bg-blue-800 p-4 rounded-lg border border-blue-600">
-                  <div className="text-sm font-semibold"> Certified</div>
-                  <div className="text-xs text-blue-300">
-                    Certified Counserlors
-                  </div>
+                  <div className="text-sm font-semibold">Course Research</div>
+                  <div className="text-xs text-blue-300">Requirements vary by programme</div>
                 </div>
                 <div className="bg-blue-800 p-4 rounded-lg border border-blue-600">
-                  <div className="text-sm font-semibold">Government Certified</div>
-                  <div className="text-xs text-blue-300">
-                    MOE Approved
-                  </div>
+                  <div className="text-sm font-semibold">Application Guidance</div>
+                  <div className="text-xs text-blue-300">Institution-specific steps</div>
                 </div>
                 <div className="bg-blue-800 p-4 rounded-lg border border-blue-600">
-                  <div className="text-sm font-semibold">5 Star Rating</div>
-                  <div className="text-xs text-blue-300"> Reviews</div>
+                  <div className="text-sm font-semibold">Visa Preparation</div>
+                  <div className="text-xs text-blue-300">No outcome guarantee</div>
                 </div>
               </div>
             </div>
@@ -311,6 +312,7 @@ export default function FooterSection() {
                   <a
                     key={index}
                     href={social.href}
+                    aria-label={social.name}
                     className={`
                       w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center 
                       transition-all duration-300 transform hover:scale-110 ${social.color}

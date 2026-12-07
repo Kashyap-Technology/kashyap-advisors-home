@@ -32,7 +32,7 @@ export default function AnnouncementBanner() {
             ))}
           </div>
           <span className="text-sm md:text-base font-medium">
-            Italy 2026 September Intake is open — free IELTS classes for early applicants.
+            Check current Italian university and scholarship deadlines in the official annual calls.
           </span>
         </div>
 

@@ -1,10 +1,10 @@
-import { Users, Award, Wallet, Globe2 } from "lucide-react";
+import { GraduationCap, FileCheck2, BookOpen, ShieldCheck } from "lucide-react";
 
 const stats = [
-  { icon: Users, value: "200+", label: "Students Placed" },
-  { icon: Award, value: "100%", label: "Visa Success" },
-  { icon: Wallet, value: "€8,200", label: "DSU Stipend" },
-  { icon: Globe2, value: "10+", label: "Countries" },
+  { icon: GraduationCap, value: "University", label: "Course and eligibility research" },
+  { icon: FileCheck2, value: "Application", label: "Document preparation guidance" },
+  { icon: BookOpen, value: "Scholarships", label: "Regional call information" },
+  { icon: ShieldCheck, value: "Visa", label: "Application preparation support" },
 ];
 
 export default function StatsSection() {
@@ -18,7 +18,7 @@ export default function StatsSection() {
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-800">
-              Our Track Record
+              How We Support Applicants
             </span>
           </div>
         </div>
@@ -38,6 +38,10 @@ export default function StatsSection() {
             </div>
           ))}
         </div>
+
+        <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-slate-600">
+          Reporting note: we do not publish an aggregate placement total or visa success percentage here because a dated reporting period, case definition, denominator, and calculation method are not publicly documented. University admission, scholarship, and visa decisions are made by the responsible institutions and authorities.
+        </p>
       </div>
     </section>
   );

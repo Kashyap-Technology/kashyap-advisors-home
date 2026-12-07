@@ -130,6 +130,7 @@ export default function CountryDetail() {
 
   return (
     <div className="min-h-screen   bg-gradient-to-b from-gray-50 to-white">
+      <main id="main-content">
       
       {/* Parallax Hero Section */}
       <div className="  relative h-screen overflow-hidden">
@@ -143,8 +144,15 @@ export default function CountryDetail() {
         >
           <img
             src={countryData.image}
+            srcSet={countryData.imageSrcSet}
+            sizes="100vw"
             alt={countryData.name}
             className="w-full h-full object-cover scale-110"
+            width={countryData.imageWidth}
+            height={countryData.imageHeight}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
         </div>
@@ -161,8 +169,15 @@ export default function CountryDetail() {
                 <div className="absolute inset-0 bg-white/30 blur-3xl rounded-full"></div>
                 <img
                   src={countryData.flag}
+                  srcSet={countryData.flagSrcSet}
+                  sizes="(min-width: 768px) 160px, 128px"
                   alt={`${countryData.name} flag`}
                   className="relative w-32 h-32 md:w-40 md:h-40 object-contain rounded-2xl shadow-2xl  transform hover:scale-110 transition-transform duration-300"
+                  width={countryData.flagWidth}
+                  height={countryData.flagHeight}
+                  loading="eager"
+                  fetchPriority="low"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -288,18 +303,18 @@ export default function CountryDetail() {
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl p-8 text-white transform rotate-2 hover:rotate-0 transition-transform duration-300">
                 <TrendingUp className="w-12 h-12 mb-4" />
-                <h3 className="text-3xl font-bold mb-2">Top Ranked</h3>
-                <p className="text-blue-100">Universities worldwide</p>
+                <h3 className="text-3xl font-bold mb-2">University options</h3>
+                <p className="text-blue-100">Review official course information</p>
               </div>
               <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-3xl p-8 text-white transform -rotate-2 hover:rotate-0 transition-transform duration-300 mt-8">
                 <Heart className="w-12 h-12 mb-4" />
-                <h3 className="text-3xl font-bold mb-2">200+</h3>
-                <p className="text-green-100">Students placed</p>
+                <h3 className="text-3xl font-bold mb-2">Application planning</h3>
+                <p className="text-green-100">Course and document guidance</p>
               </div>
               <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl p-8 text-white transform rotate-1 hover:rotate-0 transition-transform duration-300 -mt-4">
                 <Award className="w-12 h-12 mb-4" />
-                <h3 className="text-3xl font-bold mb-2">100%</h3>
-                <p className="text-purple-100">Success rate</p>
+                <h3 className="text-3xl font-bold mb-2">Official decisions</h3>
+                <p className="text-purple-100">Made by institutions and authorities</p>
               </div>
               <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl p-8 text-white transform -rotate-1 hover:rotate-0 transition-transform duration-300 mt-4">
                 <MapPin className="w-12 h-12 mb-4" />
@@ -368,7 +383,7 @@ export default function CountryDetail() {
                         </h4>
                         <div className="flex items-center space-x-2 text-sm text-gray-600">
                           <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                          <span>Top Ranked Institution</span>
+                          <span>University information</span>
                         </div>
                       </div>
                     </div>
@@ -400,9 +415,9 @@ export default function CountryDetail() {
           </div>
         </div>
 
-        {/* CTA Section */}
-        
+      {/* CTA Section */}
       </div>
+      </main>
       
       {/* Footer */}
       <FooterSection />

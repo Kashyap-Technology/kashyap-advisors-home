@@ -21,10 +21,16 @@ export default function Header() {
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <img
-                src="/kasyap_advisors.png"
+                src="/images/brand/kashyap-advisors-128.webp"
+                srcSet="/images/brand/kashyap-advisors-128.webp 128w, /images/brand/kashyap-advisors-256.webp 256w"
+                sizes="88px"
                 alt="Kashyap Advisors Logo"
                 className="h-22 w-22 rounded-lg object-cover"
-                loading="lazy"
+                width={128}
+                height={126}
+                loading="eager"
+                fetchPriority="low"
+                decoding="async"
               />
             </div>
             <div className="ml-3">

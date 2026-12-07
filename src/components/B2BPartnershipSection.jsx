@@ -6,10 +6,10 @@ export default function KashyapPartnershipProposal() {
   const [hoveredCard, setHoveredCard] = useState(null);
 
   const advantages = [
-    { icon: <GraduationCap />, title: "Tuition-Free Education", desc: "Public universities with scholarship schemes" },
-    { icon: <Award />, title: "€8,200 Annual Stipend", desc: "Regional scholarships with living support" },
-    { icon: <Globe />, title: "EU Mobility", desc: "Strong post-study opportunities across Europe" },
-    { icon: <Target />, title: "Flexible Eligibility", desc: "Bachelor's: 2.6 CGPA | Master's: 60%" }
+    { icon: <GraduationCap />, title: "University options", desc: "Tuition and entry requirements vary by programme and institution." },
+    { icon: <Award />, title: "Regional scholarships", desc: "Each regional body publishes its own annual call and conditions." },
+    { icon: <Globe />, title: "Post-study rules", desc: "Work and residence permissions depend on current Italian rules." },
+    { icon: <Target />, title: "Programme-specific eligibility", desc: "Check qualification, grades, language, and selection requirements with the institution." }
   ];
 
   const commitments = [
@@ -83,10 +83,10 @@ export default function KashyapPartnershipProposal() {
         {/* Stats Bar */}
         <div className="grid grid-cols-4 gap-6 mt-20 px-16 animate-scaleIn" style={{animationDelay: '0.5s'}}>
           {[
-            { value: "€8,200", label: "Annual Stipend", sublabel: "Regional Scholarships" },
-            { value: "2.6+", label: "Min CGPA", sublabel: "Bachelor's Eligibility" },
-            { value: "10 Years", label: "Academic Gap", sublabel: "Master's Programs" },
-            { value: "Sept", label: "Main Intake", sublabel: "Application Cycle" }
+            { value: "University", label: "Admission rules", sublabel: "Set per institution and programme" },
+            { value: "Regional", label: "Scholarship calls", sublabel: "Published by the relevant body" },
+            { value: "Current", label: "Eligibility", sublabel: "Verify for each intake" },
+            { value: "Official", label: "Visa decisions", sublabel: "Made by the competent authority" }
           ].map((stat, idx) => (
             <div key={idx} className="glass-card rounded-2xl p-6 text-center hover:bg-white/10 transition-all" style={{animationDelay: `${0.6 + idx * 0.1}s`}}>
               <div className="text-3xl font-bold gradient-text mb-2">{stat.value}</div>
@@ -134,7 +134,7 @@ export default function KashyapPartnershipProposal() {
                 Kashyap Advisors operates with <span className="text-blue-400 font-semibold">structured expertise</span> in Italian public university admissions, regional scholarship processing, and embassy compliant visa documentation.
               </p>
               <p className="text-slate-300 leading-relaxed mb-6">
-                Our Italy division maintains <span className="text-purple-400 font-semibold">defined workflows, compliance protocols, and dedicated case management</span> to ensure accuracy, transparency, and high visa success standards.
+                Our Italy division uses case-management and document-review workflows. These services support application preparation; the university and competent authorities retain decision-making responsibility.
               </p>
               <div className="glass-card rounded-2xl p-6 border-l-4 border-blue-500">
                 <h4 className="font-bold text-lg mb-2 flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function KashyapPartnershipProposal() {
           <div className="animate-fadeInUp">
             <h3 className="text-4xl font-bold serif-heading mb-4 text-center">Strategic Advantage: Study in Italy</h3>
             <p className="text-center text-slate-400 mb-12 max-w-3xl mx-auto">
-              Italy remains one of the most suitable destinations for Nepali students, considering the combination of tuition-free public universities, regional scholarships with living stipends, and strong post-study mobility across Europe. Our partnership model allows you to leverage these advantages without operational overhead.
+              Italy offers programmes across public and private institutions. Tuition, scholarships, eligibility, and post-study permissions vary by institution, region, and current rules; applicants should check the applicable official notice before making a decision.
             </p>
             
             <div className="grid grid-cols-2 gap-6 mb-12">
@@ -193,21 +193,10 @@ export default function KashyapPartnershipProposal() {
             </div>
 
             <div className="glass-card rounded-2xl p-8">
-              <h4 className="text-2xl font-bold mb-6 serif-heading">Eligibility Framework</h4>
-              <div className="grid grid-cols-2 gap-8">
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <div className="text-sm text-blue-400 font-semibold mb-2">BACHELOR'S PROGRAMS</div>
-                  <div className="text-2xl font-bold mb-2">2.6 CGPA</div>
-                  <div className="text-slate-400">Minimum requirement</div>
-                  <div className="text-slate-400 mt-4">Up to <span className="text-white font-semibold">5 years</span> academic gap accepted</div>
-                </div>
-                <div className="border-l-4 border-purple-500 pl-6">
-                  <div className="text-sm text-purple-400 font-semibold mb-2">MASTER'S PROGRAMS</div>
-                  <div className="text-2xl font-bold mb-2">60% Marks</div>
-                  <div className="text-slate-400">Minimum requirement</div>
-                  <div className="text-slate-400 mt-4">Up to <span className="text-white font-semibold">10 years</span> academic gap accepted</div>
-                </div>
-              </div>
+              <h4 className="text-2xl font-bold mb-4 serif-heading">Eligibility framework</h4>
+              <p className="text-slate-300 leading-relaxed">
+                There is no single CGPA, percentage, language score, or accepted study-gap rule for every Italian programme. The institution and course set the applicable criteria. For scholarships, use the current regional or university call. See the <a className="text-blue-300 underline" href="https://www.kashyapadvisors.com/guides/italy/apply-from-nepal/">application guide</a> and <a className="text-blue-300 underline" href="https://www.kashyapadvisors.com/guides/italy/dsu-scholarships/">scholarship guide</a> for official starting points.
+              </p>
             </div>
           </div>
         )}
@@ -238,7 +227,7 @@ export default function KashyapPartnershipProposal() {
               <Shield className="w-16 h-16 mx-auto mb-6 text-blue-400" />
               <h4 className="text-2xl font-bold mb-4 serif-heading">Compliance & Quality Assurance</h4>
               <p className="text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Every case undergoes structured compliance checks to reduce risk and ensure embassy-aligned documentation. Our systematic approach prioritizes accuracy, transparency, and high visa success rates.
+                We can review case documents against the current published checklist and flag missing items for follow-up. Checklist review does not guarantee admission or a visa; the relevant institutions and authorities make those decisions.
               </p>
             </div>
           </div>
@@ -253,7 +242,7 @@ export default function KashyapPartnershipProposal() {
               </div>
               <h3 className="text-4xl font-bold serif-heading mb-4">Consult PRO CRM</h3>
               <p className="text-slate-400 max-w-3xl mx-auto">
-                Complimentary <span className="text-purple-400 font-semibold">lifetime subscription</span> for all B2B partners, proprietary consultancy management system developed by Kashyap Tech
+                CRM access, available features, and commercial terms depend on the partnership agreement. Request a demonstration and written terms before relying on a specific capability.
               </p>
             </div>
 

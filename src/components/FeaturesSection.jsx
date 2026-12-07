@@ -36,40 +36,40 @@ export default function FeaturesSection() {
   const features = [
     {
       icon: Shield,
-      title: "100% Success Rate",
+      title: "Visa document guidance",
       description:
-        "Our track record speaks for itself - 200+ successful placements with zero visa rejections.",
-      stats: "200+ Students",
+        "We help applicants organize documents and prepare questions using current official guidance.",
+      stats: "Authority decides",
       color: "bg-blue-500",
       lightColor: "bg-blue-50",
       borderColor: "border-blue-200",
     },
     {
       icon: Zap,
-      title: "Fast Processing",
+      title: "Application planning",
       description:
-        "Streamlined process ensures your application is submitted in record time.",
-      stats: "30 Days Average",
+        "We help track university requirements and deadlines; processing times vary by institution and authority.",
+      stats: "Timelines vary",
       color: "bg-purple-500",
       lightColor: "bg-purple-50",
       borderColor: "border-purple-200",
     },
     {
       icon: Heart,
-      title: "Personal Care",
+      title: "Individual guidance",
       description:
-        "Dedicated counselors provide one-on-one support throughout your journey.",
-      stats: "24/7 Support",
+        "Applicants can discuss course choices, application steps, and questions about official requirements.",
+      stats: "Case by case",
       color: "bg-pink-500",
       lightColor: "bg-pink-50",
       borderColor: "border-pink-200",
     },
     {
       icon: Trophy,
-      title: "Market Leader",
+      title: "Clear decision roles",
       description:
-        "Recognized as the top consultancy for Italy.",
-      stats: "5 Star Rating",
+        "Universities, scholarship bodies, and consular authorities make their own decisions.",
+      stats: "No outcome guarantee",
       color: "bg-yellow-500",
       lightColor: "bg-yellow-50",
       borderColor: "border-yellow-200",
@@ -80,7 +80,7 @@ export default function FeaturesSection() {
     "Free initial consultation and profile evaluation",
     "University shortlisting based on your preferences",
     "Complete application assistance and document review",
-    "Visa application support with 100% success rate",
+    "Visa document preparation support; visa decisions remain with the competent authority",
     "Pre-departure orientation and travel guidance",
     "Post-arrival support and accommodation assistance",
     "Scholarship guidance and financial planning",
@@ -106,15 +106,16 @@ export default function FeaturesSection() {
           }`}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-blue-900 mb-6">
-            Why Students Choose
+            Guidance for
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
               {" "}
-              Us
+              Study Applications
             </span>
           </h2>
           <p className="text-xl text-blue-700 max-w-3xl mx-auto leading-relaxed">
-            Experience the difference with our proven methodology, personalized
-            approach, and unwavering commitment to your success.
+            We help students review course options, application requirements,
+            scholarship calls, and visa document checklists. Admissions and visa
+            decisions are made by the relevant institutions and authorities.
           </p>
         </div>
 
@@ -285,26 +286,14 @@ export default function FeaturesSection() {
   </div>
 </div>
 
-        {/* Stats Section */}
+        {/* Scope and reporting note */}
         <div
           className={`mt-20 transform transition-all duration-1000 ease-out delay-700 ${
             isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
           }`}
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { number: "200+", label: "Success Stories" },
-              { number: "2+", label: "Years Experience" },
-              { number: "100%", label: "Visa Success" },
-              { number: "10+", label: "Countries" },
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-blue-900 mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-blue-600 font-medium">{stat.label}</div>
-              </div>
-            ))}
+          <div className="mx-auto max-w-4xl rounded-2xl border border-blue-200 bg-white/80 p-6 text-center text-sm leading-relaxed text-blue-900">
+            Our public pages do not currently provide a dated, independently verifiable method for counting placements or calculating visa outcomes, so we do not present those figures as performance statistics. This is a description of the support we offer, not a prediction or guarantee of admission, scholarship, or visa results.
           </div>
         </div>
       </div>
