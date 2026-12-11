@@ -29,7 +29,7 @@ function MarqueeRow({ reverse = false }) {
           key={set}
           className="flex shrink-0 gap-4 pr-4 sm:gap-6 sm:pr-6"
         >
-          {photos.map((photo, index) => (
+          {photos.slice(0, 5).map((photo, index) => (
             <div
               key={`${set}-${photo}`}
               className="relative h-36 w-36 shrink-0 overflow-hidden rounded-3xl border-[3px] border-white/85 shadow-xl sm:h-52 sm:w-52 lg:h-72 lg:w-72"
@@ -41,6 +41,7 @@ function MarqueeRow({ reverse = false }) {
                 width={320}
                 height={320}
                 loading="lazy"
+                fetchPriority="low"
                 decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-blue-950/25 to-transparent" />

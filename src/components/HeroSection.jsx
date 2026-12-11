@@ -9,7 +9,8 @@ import {
 } from "lucide-react";
 
 import { countryImageSources } from "@/data/countryImageSources";
-import VisaPhotoFlow from "@/components/VisaPhotoFlow";
+import { lazy, Suspense, useEffect, useState } from "react";
+const VisaPhotoFlow = lazy(() => import("@/components/VisaPhotoFlow"));
 
 const highlights = [
   {
@@ -30,6 +31,12 @@ const highlights = [
 ];
 
 export default function HeroSection() {
+  const [showPhotos, setShowPhotos] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const timer = window.setTimeout(() => { if (media.matches && !navigator.connection?.saveData) setShowPhotos(true); }, 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
     <section
       id="home"
@@ -37,7 +44,7 @@ export default function HeroSection() {
     >
       {/* Keep continuous decorative photo motion off mobile viewports. */}
       <div className="hidden md:block">
-        <VisaPhotoFlow />
+        {showPhotos && <Suspense fallback={null}><VisaPhotoFlow /></Suspense>}
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
