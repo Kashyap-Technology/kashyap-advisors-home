@@ -248,11 +248,9 @@ export default function TestimonialSection() {
       `[data-index="${currentIndex}"]`
     );
     if (activeBtn) {
-      activeBtn.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
+      const strip = stripRef.current;
+      const offset = activeBtn.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollTo({ left: strip.scrollLeft + offset - (strip.clientWidth - activeBtn.clientWidth) / 2, behavior: "auto" });
     }
   }, [currentIndex]);
 
@@ -526,7 +524,7 @@ export default function TestimonialSection() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
                         isSelected
-                          ? "bg-white/20 text-white"
+                          ? "bg-blue-900 text-white"
                           : "bg-blue-100 text-blue-700"
                       }`}
                     >

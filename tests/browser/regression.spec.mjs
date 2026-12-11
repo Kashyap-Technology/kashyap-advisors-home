@@ -59,6 +59,8 @@ for(const path of ['/','/country/italy/','/country/malta/','/guides/italy/']){
  test('visual '+path,async({page},info)=>{
   await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4173'?route.continue():route.abort());
   await open(page,path);
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  if(path==='/') await expect(page.locator('#home h1')).toBeInViewport();
   await page.screenshot({path:info.outputPath('viewport.png'),animations:'disabled',scale:'css'});
   await expect(page).toHaveScreenshot((path.replace(/\W+/g,'-')||'home')+'.png');
  });
