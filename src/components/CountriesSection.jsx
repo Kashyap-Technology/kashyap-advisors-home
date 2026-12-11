@@ -31,7 +31,7 @@ export default function CountriesSection() {
   const navigate = useNavigate();
 
   // Auto-play plugin configuration
-  const plugin = useRef(Autoplay({ delay: 1000, stopOnInteraction: true }));
+  const plugin = useRef(Autoplay({ delay: 5000, stopOnInteraction: true, playOnInit: false }));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -278,7 +278,7 @@ export default function CountriesSection() {
               slidesToScroll: 1,
             }}
             onMouseEnter={plugin.current.stop}
-            onMouseLeave={plugin.current.reset}
+            onMouseLeave={plugin.current.stop}
           >
             <CarouselContent className="-ml-2 md:-ml-4">
               {countries.map((country, index) => (

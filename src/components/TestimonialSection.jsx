@@ -248,11 +248,9 @@ export default function TestimonialSection() {
       `[data-index="${currentIndex}"]`
     );
     if (activeBtn) {
-      activeBtn.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
+      const strip = stripRef.current;
+      const offset = activeBtn.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollTo({ left: strip.scrollLeft + offset - (strip.clientWidth - activeBtn.clientWidth) / 2, behavior: "auto" });
     }
   }, [currentIndex]);
 
@@ -280,7 +278,7 @@ export default function TestimonialSection() {
         {/* Header + Filter Controls */}
         <div
           className={`text-center mb-12 transform transition-all duration-1000 ease-out ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-100"
           }`}
         >
           <a
@@ -349,7 +347,7 @@ export default function TestimonialSection() {
         {/* Full-Width Video Stage */}
         <div
           className={`max-w-5xl mx-auto transform transition-all duration-1000 ease-out delay-150 ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-100"
           }`}
         >
           <div className="relative flex items-center justify-center gap-4 md:gap-8 py-4">
@@ -526,7 +524,7 @@ export default function TestimonialSection() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
                         isSelected
-                          ? "bg-white/20 text-white"
+                          ? "bg-blue-900 text-white"
                           : "bg-blue-100 text-blue-700"
                       }`}
                     >

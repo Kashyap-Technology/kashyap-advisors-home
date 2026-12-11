@@ -1,19 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { X, Star } from "lucide-react";
 
 export default function AnnouncementBanner() {
   const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    // Auto-hide banner after 10 seconds
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-    }, 10000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   if (!isVisible) return null;
 
