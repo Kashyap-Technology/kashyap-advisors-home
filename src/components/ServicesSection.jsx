@@ -155,7 +155,7 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div
-          className={`text-center mb-16 transform transition-all duration-1000 ease-out ${isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}
+          className={`text-center mb-16 transform transition-all duration-1000 ease-out ${isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-100"}`}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-blue-900 mb-6">
             Our Comprehensive
@@ -180,7 +180,7 @@ export default function ServicesSection() {
                 className={`group relative transition-all duration-500 ease-out transform ${
                   isVisible
                     ? "translate-y-0 opacity-100"
-                    : "translate-y-10 opacity-0"
+                    : "translate-y-10 opacity-100"
                 }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
                 onMouseMove={(e) => handleMouseMove(e, index)}
@@ -260,7 +260,7 @@ export default function ServicesSection() {
         {/* Bottom CTA */}
         <div
           className={`text-center mt-16 transform transition-all duration-1000 ease-out delay-700 ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-100"
           }`}
         >
           <button className="group bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">

@@ -280,7 +280,7 @@ export default function TestimonialSection() {
         {/* Header + Filter Controls */}
         <div
           className={`text-center mb-12 transform transition-all duration-1000 ease-out ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-100"
           }`}
         >
           <a
@@ -349,7 +349,7 @@ export default function TestimonialSection() {
         {/* Full-Width Video Stage */}
         <div
           className={`max-w-5xl mx-auto transform transition-all duration-1000 ease-out delay-150 ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-100"
           }`}
         >
           <div className="relative flex items-center justify-center gap-4 md:gap-8 py-4">

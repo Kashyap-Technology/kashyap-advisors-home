@@ -240,7 +240,7 @@ export default function CountryDetail() {
               className={`transform transition-all duration-500 delay-${index * 100} ${
                 isVisible["animate-stats"]
                   ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
+                  : "translate-y-10 opacity-100"
               }`}
             >
               <div className="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
@@ -269,7 +269,7 @@ export default function CountryDetail() {
           className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24 transform transition-all duration-1000 ${
             isVisible["animate-about"]
               ? "translate-x-0 opacity-100"
-              : "-translate-x-10 opacity-0"
+              : "-translate-x-10 opacity-100"
           }`}
         >
           <div>
@@ -331,7 +331,7 @@ export default function CountryDetail() {
           className={`mb-2 transform transition-all duration-1000 ${
             isVisible["animate-tabs"]
               ? "translate-y-0 opacity-100"
-              : "translate-y-10 opacity-0"
+              : "translate-y-10 opacity-100"
           }`}
         >
           {/* Tab Headers :  [top countries and popular courses  ] */}

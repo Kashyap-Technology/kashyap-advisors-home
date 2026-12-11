@@ -13,7 +13,7 @@ import B2BPartnershipSection from "@/components/B2BPartnershipSection";
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-blue-50">
-      {/* Announcement Banner - disappears after 10 seconds */}
+      {/* Announcement Banner - dismissible by user */}
       <AnnouncementBanner />
 
       {/* Header - Navigation */}

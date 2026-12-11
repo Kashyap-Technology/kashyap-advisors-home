@@ -10,7 +10,7 @@ async function image(img,maxWidth,kind){
  await expect(img).toHaveAttribute('srcset',/\S/);
  await expect(img).toHaveAttribute('sizes',/\S/);
  for(const attr of ['width','height']) await expect(img).toHaveAttribute(attr,/^[1-9]\d*$/);
- await img.scrollIntoViewIfNeeded();
+ await img.evaluate(i=>i.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
  await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
  const data=await img.evaluate(i=>({current:i.currentSrc,set:i.srcset,decoding:i.decoding}));
  const candidates=data.set.split(',').map(x=>x.trim().split(/\s+/));
