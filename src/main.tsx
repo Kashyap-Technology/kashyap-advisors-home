@@ -2,8 +2,10 @@ import { StrictMode } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
-import App from './App.tsx'
+import { createClientApp } from './ClientApp'
 
+async function bootstrap() {
+const App = await createClientApp(window.location.pathname)
 hydrateRoot(
   document.getElementById('root')!,
   <StrictMode>
@@ -12,3 +14,6 @@ hydrateRoot(
     </BrowserRouter>
   </StrictMode>,
 )
+
+}
+void bootstrap()
