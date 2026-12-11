@@ -65,3 +65,14 @@ for(const path of ['/','/country/italy/','/country/malta/','/guides/italy/']){
   await expect(page).toHaveScreenshot((path.replace(/\W+/g,'-')||'home')+'.png');
  });
 }
+
+test('mobile primary CTA and country overview fit',async({page},info)=>{
+ test.skip(info.project.name!=='mobile');
+ await open(page,'/');
+ await expect(page.getByRole('link',{name:'Start Your Italy Journey'})).toBeInViewport({ratio:1});
+ for(const country of countries){
+  await open(page,'/country/'+country+'/');
+  await expect(page.locator('#animate-stats')).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
+ }
+});

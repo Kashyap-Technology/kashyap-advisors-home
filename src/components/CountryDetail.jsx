@@ -133,7 +133,7 @@ export default function CountryDetail() {
       <main id="main-content">
       
       {/* Parallax Hero Section */}
-      <div className="  relative h-screen overflow-hidden">
+      <div className="  relative min-h-[440px] overflow-hidden md:h-screen">
         {/* Background Image with Parallax */}
         <div
           className="absolute inset-0 w-full h-full"
@@ -161,18 +161,18 @@ export default function CountryDetail() {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-transparent to-purple-600/20 animate-pulse"></div>
 
         {/* Content */}
-        <div className="relative h-full flex items-center justify-center text-center text-white px-4">
+        <div className="relative flex min-h-[440px] items-center justify-center px-4 pb-12 pt-20 text-center text-white md:h-full md:py-0">
           <div className="max-w-5xl mx-auto">
             {/* Flag with Glow Effect */}
-            <div className="mb-8 inline-block">
+            <div className="mb-3 inline-block md:mb-8">
               <div className="relative">
                 <div className="absolute inset-0 bg-white/30 blur-3xl rounded-full"></div>
                 <img
                   src={countryData.flag}
                   srcSet={countryData.flagSrcSet}
-                  sizes="(min-width: 768px) 160px, 128px"
+                  sizes="(min-width: 768px) 160px, 80px"
                   alt={`${countryData.name} flag`}
-                  className="relative w-32 h-32 md:w-40 md:h-40 object-contain rounded-2xl shadow-2xl  transform hover:scale-110 transition-transform duration-300"
+                  className="relative w-20 h-20 md:w-40 md:h-40 object-contain rounded-2xl shadow-2xl  transform hover:scale-110 transition-transform duration-300"
                   width={countryData.flagWidth}
                   height={countryData.flagHeight}
                   loading="eager"
@@ -183,21 +183,21 @@ export default function CountryDetail() {
             </div>
 
             {/* Title with Animation */}
-            <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white animate-fade-in">
+            <h1 className="text-4xl md:text-8xl font-bold mb-3 md:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white animate-fade-in">
               {countryData.name}
             </h1>
 
             {/* Tagline */}
-            <p className="text-2xl md:text-4xl font-light mb-8 text-blue-100">
+            <p className="text-lg md:text-4xl font-light mb-4 md:mb-8 text-blue-100">
               {countryData.tagline}
             </p>
 
             {/* Quick Highlights */}
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
+            <div className="flex flex-wrap justify-center gap-2 mb-2 md:gap-4 md:mb-12">
               {countryData.highlights.slice(0, 3).map((highlight, index) => (
                 <div
                   key={index}
-                  className="bg-white/10 backdrop-blur-md px-6 py-3 rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+                  className="bg-white/10 backdrop-blur-md px-3 py-2 md:px-6 md:py-3 rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
                 >
                   <span className="text-sm md:text-base font-medium">
                     {highlight}
@@ -207,7 +207,7 @@ export default function CountryDetail() {
             </div>
 
             {/* Scroll Indicator */}
-            <div className="animate-bounce">
+            <div className="hidden md:block motion-safe:animate-bounce">
               <div className="w-6 h-10 border-2 border-white/50 rounded-full mx-auto flex justify-center">
                 <div className="w-1.5 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
               </div>
@@ -218,7 +218,7 @@ export default function CountryDetail() {
         {/* Back Button */}
         <button
           onClick={() => navigate("/")}
-          className="absolute top-8 left-8 inline-flex items-center space-x-2 bg-white/10 backdrop-blur-lg hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-2xl transition-all duration-300 border border-white/20 group"
+          className="absolute top-4 left-4 md:top-8 md:left-8 inline-flex items-center space-x-2 bg-white/10 backdrop-blur-lg hover:bg-white/20 text-white font-semibold px-4 py-3 md:px-6 rounded-2xl transition-all duration-300 border border-white/20 group"
         >
           <ArrowLeft
             size={20}
@@ -231,7 +231,7 @@ export default function CountryDetail() {
       {/* Floating Stats Cards */}
       <div
         id="animate-stats"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 relative z-10"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 md:-mt-24 relative z-10"
       >
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
           {statCards.map((stat, index) => (
@@ -243,7 +243,7 @@ export default function CountryDetail() {
                   : "translate-y-10 opacity-100"
               }`}
             >
-              <div className="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+              <div className="bg-white rounded-2xl p-4 md:p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
                 <div
                   className={`w-12 h-12 bg-gradient-to-br ${stat.color} rounded-xl flex items-center justify-center mb-4 mx-auto`}
                 >
