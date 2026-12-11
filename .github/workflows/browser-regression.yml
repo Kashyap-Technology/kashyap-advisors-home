@@ -12,20 +12,24 @@ jobs:
     name: Playwright and axe
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run lint && npm run build
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 @axe-core/playwright@4.10.2
-      - run: npx playwright install --with-deps chromium
+      - name: Verify bundled Chromium
+        run: node -e "const {chromium}=require('@playwright/test'); (async()=>{const b=await chromium.launch(); console.log(await b.version()); await b.close()})().catch(e=>{console.error(e);process.exit(1)})"
       - run: npx playwright test --update-snapshots=none
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
+          if-no-files-found: ignore
           name: browser-reports
           path: |
             playwright-report/
@@ -40,8 +44,8 @@ jobs:
       matrix:
         profile: [mobile, desktop]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
@@ -50,7 +54,7 @@ jobs:
       - run: npx lhci autorun
         env:
           LH_PROFILE: ${{ matrix.profile }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: lighthouse-${{ matrix.profile }}
