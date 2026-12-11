@@ -230,8 +230,10 @@ export default function TestimonialSection() {
     return () => observer.disconnect();
   }, []);
 
+  const [loadedStory, setLoadedStory] = useState(null);
   // Load TikTok's official embed script so BOTH /video/ and /photo/ posts render properly
   useEffect(() => {
+    if (loadedStory !== active.id) return;
     const existingScript = document.getElementById("tiktok-embed-script");
     if (existingScript) existingScript.remove();
 
@@ -240,7 +242,7 @@ export default function TestimonialSection() {
     script.src = "https://www.tiktok.com/embed.js";
     script.async = true;
     document.body.appendChild(script);
-  }, [active.id]);
+  }, [active.id, loadedStory]);
 
   useEffect(() => {
     if (!stripRef.current) return;
@@ -423,7 +425,7 @@ export default function TestimonialSection() {
                     key={active.id}
                     className="w-full flex items-center justify-center"
                   >
-                    <blockquote
+                    {loadedStory === active.id ? <blockquote
                       className="tiktok-embed"
                       title="TikTok video player"
                       cite={active.tiktokUrl}
@@ -444,7 +446,7 @@ export default function TestimonialSection() {
                           Loading {active.name}&apos;s TikTok...
                         </a>
                       </section>
-                    </blockquote>
+                    </blockquote> : <button type="button" onClick={() => setLoadedStory(active.id)} className="rounded-xl bg-blue-800 px-6 py-4 text-white font-semibold">Load {active.name.trim()}’s TikTok story</button>}
                   </div>
                 </div>
               </div>

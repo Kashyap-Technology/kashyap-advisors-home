@@ -6,6 +6,7 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig({
   plugins: [react()],
   build: {
+    manifest: true,
     // Keep tiny responsive flag candidates as files so srcSet entries remain
     // separate, selectable URLs instead of becoming embedded data URLs.
     assetsInlineLimit: (filePath) =>
