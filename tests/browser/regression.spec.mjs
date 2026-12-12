@@ -65,3 +65,26 @@ for(const path of ['/','/country/italy/','/country/malta/','/guides/italy/']){
   await expect(page).toHaveScreenshot((path.replace(/\W+/g,'-')||'home')+'.png');
  });
 }
+
+test('mobile primary CTA and country overview fit',async({page},info)=>{
+ test.skip(info.project.name!=='mobile');
+ await open(page,'/');
+ await expect(page.getByRole('link',{name:'Start Your Italy Journey'})).toBeInViewport({ratio:1});
+ for(const country of countries){
+  await open(page,'/country/'+country+'/');
+  await expect(page.locator('#animate-stats')).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
+ }
+});
+
+test('homepage stays at top after hydration',async({page})=>{
+ await open(page,'/'); await page.waitForTimeout(3500);
+ expect(await page.evaluate(()=>scrollY)).toBeLessThanOrEqual(2);
+ await expect(page.locator('#home h1')).toBeInViewport();
+});
+for(const width of [320,360,390,430,768,1024,1280,1440,1920]){
+ test('responsive overflow '+width,async({page},info)=>{
+  test.skip(info.project.name!=='desktop'); await page.setViewportSize({width,height:900});
+  for(const path of routes){ await open(page,path); expect(await page.evaluate(()=>document.documentElement.scrollWidth),path).toBeLessThanOrEqual(width); }
+ });
+}

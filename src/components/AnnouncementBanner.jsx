@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X, Star } from "lucide-react";
+import { X } from "lucide-react";
 
 export default function AnnouncementBanner() {
   const [isVisible, setIsVisible] = useState(true);
@@ -9,20 +9,11 @@ export default function AnnouncementBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="relative bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-4 md:px-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-center relative">
+    <div className="relative bg-blue-900 text-white py-3 px-4 md:px-6">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         {/* Announcement Content */}
         <div className="flex items-center justify-center text-center space-x-2">
-          <div className="flex items-center space-x-1">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                size={14}
-                className="text-yellow-400 fill-yellow-400"
-              />
-            ))}
-          </div>
-          <span className="text-sm md:text-base font-medium">
+          <span className="text-xs md:text-sm font-medium">
             Check current Italian university and scholarship deadlines in the official annual calls.
           </span>
         </div>
@@ -30,7 +21,7 @@ export default function AnnouncementBanner() {
         {/* Close Button */}
         <button
           onClick={() => setIsVisible(false)}
-          className="absolute right-0 p-1 hover:bg-blue-800 rounded-full transition-colors duration-200"
+          className="shrink-0 p-3 hover:bg-blue-800 rounded-full transition-colors duration-200"
           aria-label="Close announcement"
         >
           <X size={18} />

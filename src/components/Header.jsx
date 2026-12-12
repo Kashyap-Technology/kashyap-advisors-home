@@ -16,16 +16,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-blue-100 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-25">
+        <div className="flex items-center justify-between h-18 lg:h-22">
           {/* Logo */}
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <img
                 src="/images/brand/kashyap-advisors-128.webp"
                 srcSet="/images/brand/kashyap-advisors-128.webp 128w, /images/brand/kashyap-advisors-256.webp 256w"
-                sizes="88px"
+                sizes="(min-width: 1024px) 72px, 56px"
                 alt="Kashyap Advisors Logo"
-                className="h-22 w-22 rounded-lg object-cover"
+                className="h-14 w-14 lg:h-18 lg:w-18 rounded-lg object-cover"
                 width={128}
                 height={126}
                 loading="eager"
@@ -34,7 +34,7 @@ export default function Header() {
               />
             </div>
             <div className="ml-3">
-              <h1 className="text-2xl lg:text-3xl font-extrabold leading-tight text-blue-900">
+              <h1 className="text-lg lg:text-2xl font-extrabold leading-tight text-blue-900">
                 <span className="block">Kashyap</span>
                 <span className="block">Advisors</span>
               </h1>
@@ -75,7 +75,7 @@ export default function Header() {
             </a> */}
             <a
               href="#contact"
-              className="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
+              className="bg-brand-red text-white px-6 py-2 rounded-full hover:bg-brand-red-dark transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
             >
               Contact Us
             </a>
@@ -87,6 +87,7 @@ export default function Header() {
               onClick={toggleMobileMenu}
               className="p-2 rounded-lg text-blue-900 hover:bg-blue-50 transition-colors duration-200"
               aria-label="Toggle mobile menu"
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -134,7 +135,7 @@ export default function Header() {
               </a>
               <a
                 href="#contact"
-                className="block mx-3 my-2 bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all duration-200 shadow-lg text-center font-medium"
+                className="block mx-3 my-2 bg-brand-red text-white px-6 py-2 rounded-full hover:bg-brand-red-dark transition-all duration-200 shadow-lg text-center font-medium"
                 onClick={toggleMobileMenu}
               >
                 Contact Us

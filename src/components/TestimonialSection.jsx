@@ -245,7 +245,7 @@ export default function TestimonialSection() {
   }, [active.id, loadedStory]);
 
   useEffect(() => {
-    if (!stripRef.current) return;
+    if (!stripRef.current || currentIndex === 0) return;
     const activeBtn = stripRef.current.querySelector(
       `[data-index="${currentIndex}"]`
     );
@@ -307,7 +307,7 @@ export default function TestimonialSection() {
           </p>
 
           {/* Media Filter Pills */}
-          <div className="inline-flex items-center p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-blue-100 shadow-sm">
+          <div className="inline-flex flex-wrap justify-center items-center p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-blue-100 shadow-sm">
             <button
               onClick={() => handleFilterChange("all")}
               className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
@@ -352,12 +352,12 @@ export default function TestimonialSection() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-100"
           }`}
         >
-          <div className="relative flex items-center justify-center gap-4 md:gap-8 py-4">
+          <div className="relative flex items-center justify-center gap-1 md:gap-8 py-4">
             {/* Left Navigation Button */}
             <button
               onClick={prevTestimonial}
               aria-label="Previous video"
-              className="z-20 w-12 h-12 rounded-full bg-white hover:bg-blue-600 text-slate-700 hover:text-white border border-blue-100 flex items-center justify-center transition-all duration-200 shadow-lg shrink-0"
+              className="z-20 w-9 h-11 md:w-12 md:h-12 rounded-full bg-white hover:bg-blue-600 text-slate-700 hover:text-white border border-blue-100 flex items-center justify-center transition-all duration-200 shadow-lg shrink-0"
             >
               <ChevronLeft size={22} />
             </button>
@@ -394,12 +394,12 @@ export default function TestimonialSection() {
             )}
 
             {/* Center Active TikTok Player */}
-            <div className="flex flex-col items-center z-10">
+            <div className="flex min-w-0 flex-col items-center z-10">
               <div className="relative p-2.5 sm:p-3 rounded-[2.25rem] bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950 shadow-[0_25px_70px_-15px_rgba(37,99,235,0.35)] ring-1 ring-blue-500/20">
                 {/* Top Speaker Notch */}
                 <div className="w-16 h-1 bg-slate-700 rounded-full mx-auto mb-2" />
 
-                <div className="relative w-[325px] sm:w-[335px] min-h-[580px] rounded-[1.5rem] overflow-hidden bg-white flex items-center justify-center">
+                <div className="relative w-[min(325px,calc(100vw-144px))] sm:w-[335px] min-h-[420px] sm:min-h-[580px] rounded-[1.5rem] overflow-hidden bg-white flex items-center justify-center">
                   {/* Top Media Badge */}
                   <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[11px] font-semibold border border-white/10 pointer-events-none">
                     {active.type === "video" ? (
@@ -432,7 +432,7 @@ export default function TestimonialSection() {
                       data-video-id={active.id}
                       style={{
                         maxWidth: "335px",
-                        minWidth: "320px",
+                        minWidth: "0",
                         margin: 0,
                       }}
                     >
@@ -446,7 +446,7 @@ export default function TestimonialSection() {
                           Loading {active.name}&apos;s TikTok...
                         </a>
                       </section>
-                    </blockquote> : <button type="button" onClick={() => setLoadedStory(active.id)} className="rounded-xl bg-blue-800 px-6 py-4 text-white font-semibold">Load {active.name.trim()}’s TikTok story</button>}
+                    </blockquote> : <button type="button" onClick={() => setLoadedStory(active.id)} className="rounded-xl bg-blue-800 px-3 py-4 text-white font-semibold">Load {active.name.trim()}’s TikTok story</button>}
                   </div>
                 </div>
               </div>
@@ -498,7 +498,7 @@ export default function TestimonialSection() {
             <button
               onClick={nextTestimonial}
               aria-label="Next video"
-              className="z-20 w-12 h-12 rounded-full bg-white hover:bg-blue-600 text-slate-700 hover:text-white border border-blue-100 flex items-center justify-center transition-all duration-200 shadow-lg shrink-0"
+              className="z-20 w-9 h-11 md:w-12 md:h-12 rounded-full bg-white hover:bg-blue-600 text-slate-700 hover:text-white border border-blue-100 flex items-center justify-center transition-all duration-200 shadow-lg shrink-0"
             >
               <ChevronRight size={22} />
             </button>

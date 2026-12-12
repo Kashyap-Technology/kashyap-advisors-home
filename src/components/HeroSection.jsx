@@ -9,8 +9,7 @@ import {
 } from "lucide-react";
 
 import { countryImageSources } from "@/data/countryImageSources";
-import { lazy, Suspense, useEffect, useState } from "react";
-const VisaPhotoFlow = lazy(() => import("@/components/VisaPhotoFlow"));
+
 
 const highlights = [
   {
@@ -31,25 +30,17 @@ const highlights = [
 ];
 
 export default function HeroSection() {
-  const [showPhotos, setShowPhotos] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
-    const timer = window.setTimeout(() => { if (media.matches && !navigator.connection?.saveData) setShowPhotos(true); }, 2500);
-    return () => window.clearTimeout(timer);
+  return () => window.clearTimeout(timer);
   }, []);
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-100"
+      className="relative flex min-h-0 items-center overflow-hidden bg-blue-50"
     >
-      {/* Keep continuous decorative photo motion off mobile viewports. */}
-      <div className="hidden md:block">
-        {showPhotos && <Suspense fallback={null}><VisaPhotoFlow /></Suspense>}
-      </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-7 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-blue-100 bg-white/95 px-4 py-2 shadow-sm">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-20 lg:px-8">
+        <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
+          <div className="mb-4 inline-flex md:mb-7 flex-wrap items-center justify-center gap-2 rounded-full border border-blue-100 bg-white/95 px-4 py-2 shadow-sm">
             <img
               src={countryImageSources.italy.flag}
               srcSet={countryImageSources.italy.flagSrcSet}
@@ -67,21 +58,21 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <h1 className="mb-7 text-balance text-4xl font-extrabold leading-[1.12] tracking-tight text-blue-900 [text-shadow:0_2px_20px_rgba(255,255,255,0.9)] sm:text-5xl lg:text-6xl">
-            Study in Italy with guidance from{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 bg-clip-text text-transparent">
-              Studying in Italy
+          <h1 className="mb-4 text-balance text-3xl md:mb-7 md:text-4xl font-extrabold leading-[1.12] tracking-tight text-blue-900 [text-shadow:0_2px_20px_rgba(255,255,255,0.9)] sm:text-5xl lg:text-6xl">
+            Study in Italy with{" "}
+            <span className="text-brand-red">
+              Kashyap Advisors
             </span>
           </h1>
 
-          <p className="mx-auto mb-9 max-w-2xl text-balance text-base font-medium leading-relaxed text-blue-800 [text-shadow:0_1px_12px_rgba(255,255,255,0.9)] sm:text-lg">
+          <p className="mx-auto mb-5 max-w-2xl text-balance text-sm md:mb-9 md:text-base font-medium leading-relaxed text-blue-800 [text-shadow:0_1px_12px_rgba(255,255,255,0.9)] sm:text-lg">
             Kashyap Advisors helps Nepali students research universities, prepare
             applications, understand regional scholarship calls, and organize
             visa documents. Requirements and decisions vary by institution and
             the relevant public authority.
           </p>
 
-          <div className="mx-auto mb-10 grid max-w-3xl gap-3 sm:grid-cols-3">
+          <div className="mx-auto order-5 sm:order-none mb-0 mt-5 grid w-full max-w-3xl gap-2 sm:mb-10 sm:mt-0 sm:gap-3 sm:grid-cols-3">
             {highlights.map(({ icon: Icon, title, subtitle }) => (
               <div
                 key={title}
@@ -91,10 +82,10 @@ export default function HeroSection() {
                   <Icon size={19} className="text-blue-700" />
                 </div>
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-bold text-blue-900">
+                  <div className="break-words text-xs font-bold text-blue-900">
                     {title}
                   </div>
-                  <div className="truncate text-[11px] font-medium text-blue-600">
+                  <div className="break-words text-[11px] font-medium text-blue-600">
                     {subtitle}
                   </div>
                 </div>
@@ -102,10 +93,10 @@ export default function HeroSection() {
             ))}
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="flex w-full flex-col items-center justify-center gap-2 sm:w-auto sm:gap-4 sm:flex-row">
             <a
               href="https://tally.so/r/BzEERK"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 text-base font-semibold text-white shadow-lg hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-base sm:px-8 sm:py-4 font-semibold text-white shadow-lg hover:bg-brand-red-dark hover:shadow-xl motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1 sm:w-auto"
             >
               <span>Start Your Italy Journey</span>
               <ArrowRight
@@ -114,11 +105,11 @@ export default function HeroSection() {
               />
             </a>
             <a
-              href="#testimonials"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-blue-600 bg-white/95 px-8 py-4 text-base font-semibold text-blue-700 hover:bg-blue-600 hover:text-white motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1 sm:w-auto"
+              href="/guides/italy/"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-600 bg-white/95 px-6 py-3 text-base sm:px-8 sm:py-4 font-semibold text-blue-700 hover:bg-blue-600 hover:text-white motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1 sm:w-auto"
             >
               <ImageIcon size={18} />
-              <span>See Visa Approvals</span>
+              <span>Explore Italy Study Guides</span>
             </a>
           </div>
         </div>
