@@ -76,3 +76,15 @@ test('mobile primary CTA and country overview fit',async({page},info)=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
  }
 });
+
+test('homepage stays at top after hydration',async({page})=>{
+ await open(page,'/'); await page.waitForTimeout(3500);
+ expect(await page.evaluate(()=>scrollY)).toBeLessThanOrEqual(2);
+ await expect(page.locator('#home h1')).toBeInViewport();
+});
+for(const width of [320,360,390,430,768,1024,1280,1440,1920]){
+ test('responsive overflow '+width,async({page},info)=>{
+  test.skip(info.project.name!=='desktop'); await page.setViewportSize({width,height:900});
+  for(const path of routes){ await open(page,path); expect(await page.evaluate(()=>document.documentElement.scrollWidth),path).toBeLessThanOrEqual(width); }
+ });
+}

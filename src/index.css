@@ -158,3 +158,12 @@ html {
     animation: none;
   }
 }
+/* Logo-derived navy and crimson; darkened interactive shades for contrast. */
+@theme {
+ --color-blue-50: #f1f5f9; --color-blue-100: #e1e9f2; --color-blue-200: #c5d5e5; --color-blue-300: #a0bad4; --color-blue-400: #648eb8; --color-blue-500: #386a9b; --color-blue-600: #174b7c; --color-blue-700: #123d69; --color-blue-800: #10345b; --color-blue-900: #102d50; --color-blue-950: #0b203a;
+ --color-brand-red: #b51e29; --color-brand-red-dark: #941923;
+}
+html { scroll-padding-top: 6rem; }
+:focus-visible { outline: 3px solid #386a9b; outline-offset: 3px; }
+@media (max-width: 767px) { html { scroll-padding-top: 5rem; } main section:not(#home) { padding-block: 3rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
